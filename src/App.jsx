@@ -7,6 +7,9 @@ import Spotlight from './components/Spotlight';
 import Statement from './components/Statement';
 import AboutStory from './components/AboutStory';
 import ShopProducts from './components/ShopProducts';
+import NewDrops from './components/NewDrops';
+import HomeAutomation from './components/HomeAutomation';
+import RealBuilds from './components/RealBuilds';
 import MerchSection from './components/MerchSection';
 import InteractiveKeyboard from './components/InteractiveKeyboard';
 import ComingSoonKiki from './components/ComingSoonKiki';
@@ -96,8 +99,11 @@ function MainContent() {
         <Statement />
         <AboutStory />
         <ShopProducts />
+        <NewDrops />
+        <HomeAutomation />
         <MerchSection />
         <InteractiveKeyboard />
+        <RealBuilds />
         <ComingSoonKiki />
       </main>
 
