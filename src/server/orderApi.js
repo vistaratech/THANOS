@@ -1,5 +1,6 @@
 import { neon } from '@neondatabase/serverless';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { PRODUCTS as CATALOG, getVariants } from '../data/catalog.js';
 
 const SESSION_COOKIE = 'desktop_buddy_admin';
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
@@ -16,25 +17,18 @@ export const ORDER_STATUSES = [
   'cancelled'
 ];
 
-const PRODUCTS = {
-  'desktop-buddy-main': {
-    title: 'YUYK / pre-order.',
-    type: 'Tactile Desktop Pet',
-    price: 750
-  },
-  'desktop-buddy-expressions': {
-    title: 'YUYK / Expressive Edition.',
-    type: 'Desktop Pet · 4 Animated Moods',
-    price: 750
-  }
-};
-
-const VARIANTS = new Set([
-  'Cyber Orange',
-  'Cosmonaut Blue',
-  'Chunky Red',
-  'Ivory Cream'
-]);
+// Products, prices and allowed variants come from the shared storefront catalogue.
+const PRODUCTS = Object.fromEntries(
+  CATALOG.map((product) => [
+    product.id,
+    {
+      title: product.title,
+      type: product.type,
+      price: product.price,
+      variants: new Set(getVariants(product).map((variant) => variant.name))
+    }
+  ])
+);
 
 const PROMO_CODES = new Set(['SPELLBUDDY', 'DESKTOPBUDDY']);
 
@@ -160,7 +154,7 @@ export function parseOrder(body) {
       throw new ApiError(400, 'Invalid order item.');
     }
     const product = PRODUCTS[item.id];
-    if (!product || !VARIANTS.has(item.variant)) {
+    if (!product || !product.variants.has(item.variant)) {
       throw new ApiError(400, 'The order contains an unavailable product or colour.');
     }
     const quantity = Number(item.quantity);

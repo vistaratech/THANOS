@@ -1,29 +1,11 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
+import { YUYK_PRODUCTS } from '../data/catalog';
 
 export default function ShopProducts() {
   const { formatPrice, openColorModal } = useCart();
 
-  const products = [
-    {
-      id: 'desktop-buddy-main',
-      title: 'YUYK / pre-order.',
-      price: 750,
-      originalPrice: 999,
-      image: '/assets/desktop-buddy-main.jpg',
-      altImage: '/assets/desktop-buddy-wink.jpg',
-      type: 'Desktop Pet · Cyber Orange'
-    },
-    {
-      id: 'desktop-buddy-expressions',
-      title: 'YUYK / Expressive Edition.',
-      price: 750,
-      originalPrice: 999,
-      image: '/assets/desktop-buddy-main.jpg',
-      altImage: '/assets/desktop-buddy-wink.jpg',
-      type: 'Desktop Pet · 4 Animated Moods'
-    }
-  ];
+  const products = YUYK_PRODUCTS;
 
   return (
     <div id="shop" className="shopify-section section-products">
@@ -32,8 +14,8 @@ export default function ShopProducts() {
           <div>
             <h2 className="statement section__title">Shop YUYK</h2>
           </div>
-          <a className="section__link" href="#shop">
-            Pre-order Batch 1 &rarr;
+          <a className="section__link" href="#new">
+            New drops &rarr;
           </a>
         </header>
 
@@ -60,7 +42,7 @@ export default function ShopProducts() {
                   loading="lazy"
                   className="pcard__alt"
                 />
-                <span className="pcard__badge">In Stock</span>
+                <span className="pcard__badge">{product.badge || 'In Stock'}</span>
               </div>
 
               <div className="pcard__body">

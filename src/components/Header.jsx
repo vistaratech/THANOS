@@ -30,6 +30,8 @@ export default function Header() {
           <nav className="header__nav" aria-label="Main">
             <a href="#shop">Shop all</a>
             <a href="#spotlight">YUYK</a>
+            <a href="#new">New drops</a>
+            <a href="#home-automation">Smart home</a>
             <a href="#merch">Merch</a>
             <a href="#about">About</a>
           </nav>
@@ -97,7 +99,10 @@ export default function Header() {
           <nav className="menu" aria-label="Mobile">
             <a href="#shop" onClick={() => setIsMenuOpen(false)}>Shop all</a>
             <a href="#spotlight" onClick={() => setIsMenuOpen(false)}>YUYK</a>
+            <a href="#new" onClick={() => setIsMenuOpen(false)}>New drops</a>
+            <a href="#home-automation" onClick={() => setIsMenuOpen(false)}>Smart home</a>
             <a href="#merch" onClick={() => setIsMenuOpen(false)}>Merch</a>
+            <a href="https://www.instagram.com/yohesh._.life/" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)}>Instagram</a>
             <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
           </nav>
         )}
