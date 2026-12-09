@@ -1,77 +1,78 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
-import { YUYK_PRODUCTS } from '../data/catalog';
+import { SHOP_PRODUCTS, INSTAGRAM_URL } from '../data/catalog';
 
 export default function ShopProducts() {
   const { formatPrice, openColorModal } = useCart();
 
-  const products = YUYK_PRODUCTS;
-
   return (
     <div id="shop" className="shopify-section section-products">
-      <section className="section" data-theme="ivory" aria-label="Shop YUYK">
+      <section className="section" data-theme="ivory" aria-label="Shop all products">
         <header className="section__head">
           <div>
-            <h2 className="statement section__title">Shop YUYK</h2>
+            <p className="eyebrow">
+              <span className="dot"></span>Made in Erode · Pan-India delivery
+            </p>
+            <h2 className="statement section__title">Shop all</h2>
           </div>
-          <a className="section__link" href="#new">
-            New drops &rarr;
+          <a className="section__link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
+            Watch the builds &rarr;
           </a>
         </header>
 
-        <div className="products" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
-          {products.map((product) => (
-            <article key={product.id} className="pcard pcard--wide">
-              <div
-                className="pcard__media"
+        <div className="shop-grid">
+          {SHOP_PRODUCTS.map((product) => (
+            <article key={product.id} className="pcard scard">
+              <button
+                type="button"
+                className="pcard__media scard__media"
                 onClick={() => openColorModal(product)}
-                style={{ cursor: 'pointer' }}
+                aria-label={`Choose options for ${product.shortName || product.title}`}
               >
                 <img
                   src={product.image}
-                  alt={product.title}
-                  width="900"
-                  height="900"
+                  alt={product.shortName || product.title}
+                  width="1080"
+                  height="1080"
                   loading="lazy"
                 />
-                <img
-                  src={product.altImage}
-                  alt={product.title}
-                  width="900"
-                  height="900"
-                  loading="lazy"
-                  className="pcard__alt"
-                />
-                <span className="pcard__badge">{product.badge || 'In Stock'}</span>
-              </div>
+                {product.altImage && (
+                  <img
+                    src={product.altImage}
+                    alt=""
+                    aria-hidden="true"
+                    width="1080"
+                    height="1080"
+                    loading="lazy"
+                    className="pcard__alt"
+                  />
+                )}
+                <span className="pcard__badge">{product.badge || 'New'}</span>
+              </button>
 
-              <div className="pcard__body">
-                <div>
-                  <h3 className="pcard__name">
-                    <a
-                      href="#spotlight"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        openColorModal(product);
-                      }}
-                    >
-                      {product.title}
-                    </a>
-                  </h3>
-                  <p className="pcard__type">{product.type}</p>
-                </div>
-
+              <div className="scard__body">
+                <h3 className="pcard__name">
+                  <a
+                    href={`#${product.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openColorModal(product);
+                    }}
+                  >
+                    {product.shortName || product.title}
+                  </a>
+                </h3>
+                <p className="pcard__type">{product.type}</p>
                 <p className="pcard__price">
-                  From {formatPrice(product.price)}
-                  <s className="pcard__was">{formatPrice(product.originalPrice)}</s>
+                  {formatPrice(product.price)}
+                  {product.originalPrice && (
+                    <s className="pcard__was">{formatPrice(product.originalPrice)}</s>
+                  )}
                 </p>
               </div>
 
-              <button
-                className="pcard__add"
-                onClick={() => openColorModal(product)}
-              >
-                Choose colour &amp; Order
+              <button className="pcard__add scard__add" onClick={() => openColorModal(product)}>
+                Add to cart
               </button>
             </article>
           ))}

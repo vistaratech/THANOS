@@ -4,6 +4,7 @@ import { NEW_PRODUCTS, INSTAGRAM_URL } from '../data/catalog';
 
 export default function NewDrops() {
   const { formatPrice, openColorModal } = useCart();
+  // Card titles use the short product names (e.g. "Partha Robot").
 
   return (
     <div id="new" className="shopify-section section-products">
@@ -20,12 +21,12 @@ export default function NewDrops() {
           </a>
         </header>
 
-        <div className="products drops">
+        <div className="ndrops">
           {NEW_PRODUCTS.map((product) => (
-            <article key={product.id} className="pcard drop">
+            <article key={product.id} className="pcard ndrop">
               <button
                 type="button"
-                className="pcard__media drop__media"
+                className="pcard__media ndrop__media"
                 onClick={() => openColorModal(product)}
                 aria-label={`Choose options for ${product.title}`}
               >
@@ -60,7 +61,7 @@ export default function NewDrops() {
                         openColorModal(product);
                       }}
                     >
-                      {product.title}
+                      {product.shortName || product.title}
                     </a>
                   </h3>
                   <p className="pcard__type">{product.type}</p>
@@ -73,15 +74,15 @@ export default function NewDrops() {
                 </p>
               </div>
 
-              {product.tagline && <p className="drop__copy">{product.tagline}</p>}
+              {product.tagline && <p className="ndrop__copy">{product.tagline}</p>}
 
-              <div className="drop__actions">
+              <div className="ndrop__actions">
                 <button className="pcard__add" onClick={() => openColorModal(product)}>
                   Add to cart
                 </button>
                 {product.reel && (
-                  <a className="drop__reel" href={product.reel} target="_blank" rel="noreferrer">
-                    ▶ Watch reel
+                  <a className="ndrop__reel" href={product.reel} target="_blank" rel="noreferrer">
+                    Watch reel &rarr;
                   </a>
                 )}
               </div>

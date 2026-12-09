@@ -39,7 +39,7 @@ export default function Footer() {
             <h3>Shop</h3>
             <ul>
               <li><a href="/#shop">Shop all</a></li>
-              <li><a href="/#spotlight">YUYK</a></li>
+              <li><a href="/#shop">YUYK Desktop Pet</a></li>
               <li><a href="/#new">Partha robot</a></li>
               <li><a href="/#home-automation">Smart switch</a></li>
               <li><a href="/#new">NFC keychain</a></li>

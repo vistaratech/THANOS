@@ -3,7 +3,7 @@ import { CartProvider, useCart } from './context/CartContext';
 import AnnouncementBar from './components/AnnouncementBar';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Spotlight from './components/Spotlight';
+import Company from './components/Company';
 import Statement from './components/Statement';
 import AboutStory from './components/AboutStory';
 import ShopProducts from './components/ShopProducts';
@@ -16,7 +16,6 @@ import ComingSoonKiki from './components/ComingSoonKiki';
 import Perks from './components/Perks';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
-import StickyCta from './components/StickyCta';
 import ColorModal from './components/ColorModal';
 import PolicyPage from './components/PolicyPage';
 import AdminPage from './components/AdminPage';
@@ -95,11 +94,11 @@ function MainContent() {
 
       <main id="main" role="main">
         <Hero />
-        <Spotlight />
+        <Company />
         <Statement />
         <AboutStory />
-        <ShopProducts />
         <NewDrops />
+        <ShopProducts />
         <HomeAutomation />
         <MerchSection />
         <InteractiveKeyboard />
@@ -111,7 +110,6 @@ function MainContent() {
       <Footer />
 
       <CartDrawer />
-      <StickyCta />
       <ColorModal />
 
       {/* Floating Toast Notification */}

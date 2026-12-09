@@ -2,7 +2,7 @@
 // Used by the storefront (React) AND the order API (src/server/orderApi.js),
 // so prices / ids / variants can never drift apart.
 //
-// ⚠️  Prices for the new products are a first pass — edit them here only.
+// NOTE: Prices for the new products are a first pass — edit them here only.
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/yohesh._.life/';
 
@@ -21,7 +21,9 @@ export const PRODUCTS = [
   {
     id: 'desktop-buddy-main',
     title: 'YUYK / pre-order.',
+    shortName: 'YUYK Desktop Pet',
     type: 'Desktop Pet · Cyber Orange',
+    tagline: 'A tactile desktop pet with animated pixel-face moods. Happy, cool, angry or sleepy, depending on its day.',
     price: 750,
     originalPrice: 999,
     image: '/assets/desktop-buddy-main.jpg',
@@ -40,12 +42,14 @@ export const PRODUCTS = [
     altImage: '/assets/desktop-buddy-wink.jpg',
     badge: 'In Stock',
     category: 'yuyk',
+    hidden: true, // duplicate of the main YUYK listing; kept so older orders still validate
     variants: YUYK_VARIANTS
   },
 
   // ---------- New drops (from @yohesh._.life) ----------
   {
     id: 'partha-desktop-robot',
+    shortName: 'Partha Robot',
     title: 'Partha / Desktop Robot.',
     type: 'Desktop Robot · OLED Face',
     tagline: 'Our ₹800 desk buddy with an OLED face, a swivel neck and a lot of attitude. Build it yourself or get it ready-made.',
@@ -60,6 +64,7 @@ export const PRODUCTS = [
   },
   {
     id: 'smart-switch-mini',
+    shortName: 'Smart Switch',
     title: 'Mini Smart Switch.',
     type: 'Home Automation · ESP32 + Relay',
     tagline: 'Turns your old switchboard smart. Control lights and fans from your phone, set schedules, no rewiring the house.',
@@ -77,6 +82,7 @@ export const PRODUCTS = [
   },
   {
     id: 'nfc-keychain',
+    shortName: 'NFC Keychain',
     title: 'NFC Tap Keychain.',
     type: 'Smart Accessory · NFC',
     tagline: 'Tap it on any phone and it opens your Instagram, or your Licence and RC. 3D printed, with an NFC chip inside.',
@@ -94,6 +100,7 @@ export const PRODUCTS = [
   },
   {
     id: 'butterfly-hair-clip',
+    shortName: 'Butterfly Clip',
     title: 'Flying Butterfly Clip.',
     type: 'Hair Clip · Flapping Wings',
     tagline: 'A 3D printed butterfly hair clip with a tiny servo inside, so the wings actually flap.',
@@ -108,6 +115,7 @@ export const PRODUCTS = [
   }
 ];
 
+export const SHOP_PRODUCTS = PRODUCTS.filter((p) => !p.hidden);
 export const NEW_PRODUCTS = PRODUCTS.filter((p) => p.category === 'new' || p.category === 'home');
 export const YUYK_PRODUCTS = PRODUCTS.filter((p) => p.category === 'yuyk');
 

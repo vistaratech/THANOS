@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 const PARAGRAPHS = [
   'Most tech is designed to disappear. Ours is designed to be noticed: chunky enough to hold, press and click, colourful because colour is a feature, and a little bit weird, because the best objects have a personality.',
   'We make devices that make you stand out in public. Put one on your desk and watch people ask about it.',
-  'YUYK is the first. More are on the way.'
+  'YUYK was the first. Partha, the smart switch, NFC keychains and the butterfly clip followed. More are on the way.'
 ];
 
 export default function AboutStory() {
@@ -49,13 +49,10 @@ export default function AboutStory() {
                 const currentIndex = wordIndexCounter++;
                 const isLit = currentIndex < activeWordCount;
                 return (
-                  <span
-                    key={wIdx}
-                    className={`word ${isLit ? 'on' : ''}`}
-                    style={{ marginRight: '0.28em' }}
-                  >
-                    {word}
-                  </span>
+                  <React.Fragment key={wIdx}>
+                    <span className={`word ${isLit ? 'on' : ''}`}>{word}</span>
+                    {wIdx < words.length - 1 ? ' ' : ''}
+                  </React.Fragment>
                 );
               })}
             </p>
