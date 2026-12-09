@@ -68,7 +68,7 @@ export default function ColorModal() {
               )}
             </p>
             <p style={{ fontSize: '13px', color: 'var(--green)', fontWeight: 600 }}>
-              {isYuyk ? '✓ In stock for pre-order batch 1' : '✓ Made to order in Erode'}
+              {isYuyk ? 'In stock for pre-order batch 1' : 'Made to order in Erode'}
             </p>
             <p style={{ fontSize: '13px', color: 'var(--soft)' }}>
               Cash on delivery available

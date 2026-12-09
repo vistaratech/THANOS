@@ -40,10 +40,10 @@ export default function Footer() {
             <ul>
               <li><a href="/#shop">Shop all</a></li>
               <li><a href="/#spotlight">YUYK</a></li>
-              <li><a href="/#new">Partha robot</a></li>
+              <li><a href="/#spotlight">Partha robot</a></li>
               <li><a href="/#home-automation">Smart switch</a></li>
-              <li><a href="/#new">NFC keychain</a></li>
-              <li><a href="/#new">Butterfly clip</a></li>
+              <li><a href="/#shop">NFC keychain</a></li>
+              <li><a href="/#shop">Butterfly clip</a></li>
               <li><a href="/#merch">Merch</a></li>
               <li><a href="https://www.instagram.com/yohesh._.life/" target="_blank" rel="noreferrer">Instagram</a></li>
               <li><a href="/#about">About</a></li>

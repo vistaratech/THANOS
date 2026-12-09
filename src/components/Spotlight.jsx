@@ -1,28 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { SHOP_PRODUCTS } from '../data/catalog';
 
-const GALLERY = [
-  {
-    src: '/assets/yuyk-expression-happy.webp',
-    label: 'Happy'
-  },
-  {
-    src: '/assets/yuyk-expression-cool.webp',
-    label: 'Cool'
-  },
-  {
-    src: '/assets/yuyk-expression-angry.webp',
-    label: 'Angry'
-  },
-  {
-    src: '/assets/yuyk-expression-sleepy.webp',
-    label: 'Sleepy'
-  }
-];
+// Spotlight slider: rotates through every product we sell.
+const SLIDES = SHOP_PRODUCTS;
 
 export default function Spotlight() {
   const { formatPrice, openColorModal } = useCart();
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [active, setActive] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -39,66 +24,61 @@ export default function Spotlight() {
   useEffect(() => {
     if (!isPlaying) return undefined;
     const timer = setInterval(() => {
-      setActiveImageIndex((current) => (current + 1) % GALLERY.length);
-    }, 2200);
+      setActive((current) => (current + 1) % SLIDES.length);
+    }, 3200);
     return () => clearInterval(timer);
   }, [isPlaying]);
 
-  const product = {
-    id: 'desktop-buddy-main',
-    title: 'YUYK / pre-order.',
-    price: 750,
-    originalPrice: 999,
-    image: '/assets/desktop-buddy-main.jpg',
-    type: 'Tactile Desktop Pet'
+  const product = SLIDES[active];
+
+  const goTo = (idx) => {
+    setActive((idx + SLIDES.length) % SLIDES.length);
+    setIsPlaying(false);
   };
 
   return (
     <div id="spotlight" className="shopify-section section-spotlight">
-      <section className="spot" data-theme="ivory" aria-label="Spotlight Product">
+      <section className="spot" data-theme="ivory" aria-label="Our products">
         <div className="spot__media reveal is-in">
           <button
             type="button"
             className="spot__image-stage"
-            aria-label={`Choose YUYK, showing the ${GALLERY[activeImageIndex].label} expression`}
+            aria-label={`Choose options for ${product.shortName || product.title}`}
             onClick={() => openColorModal(product)}
           >
-            {GALLERY.map((image, idx) => (
+            {SLIDES.map((slide, idx) => (
               <img
-                key={image.label}
-                className={idx === activeImageIndex ? 'is-active' : ''}
-                src={image.src}
-                alt={idx === activeImageIndex ? `YUYK ${image.label.toLowerCase()} expression` : ''}
-                aria-hidden={idx !== activeImageIndex}
-                width="1200"
-                height="1200"
+                key={slide.id}
+                className={idx === active ? 'is-active' : ''}
+                src={slide.image}
+                alt={idx === active ? slide.shortName || slide.title : ''}
+                aria-hidden={idx !== active}
+                width="1080"
+                height="1080"
+                loading={idx === 0 ? 'eager' : 'lazy'}
               />
             ))}
-            <span className="pcard__badge">New · Batch 1</span>
+            <span className="pcard__badge">{product.badge || 'New'}</span>
           </button>
 
-          {/* Mini Expression Selector Gallery */}
           <div className="spot__gallery-controls">
-            {GALLERY.map((img, idx) => (
+            {SLIDES.map((slide, idx) => (
               <button
-                key={img.label}
+                key={slide.id}
                 type="button"
-                className={`spot__expression-thumb ${activeImageIndex === idx ? 'is-active' : ''}`}
-                aria-label={`Show ${img.label.toLowerCase()} expression`}
-                aria-pressed={activeImageIndex === idx}
-                onClick={() => {
-                  setActiveImageIndex(idx);
-                  setIsPlaying(false);
-                }}
+                className={`spot__expression-thumb ${active === idx ? 'is-active' : ''}`}
+                aria-label={`Show ${slide.shortName || slide.title}`}
+                aria-pressed={active === idx}
+                onClick={() => goTo(idx)}
               >
-                <img src={img.src} alt="" width="64" height="64" />
+                <img src={slide.image} alt="" width="64" height="64" loading="lazy" />
               </button>
             ))}
             <button
               type="button"
               className="spot__motion-toggle"
               onClick={() => setIsPlaying((playing) => !playing)}
-              aria-label={isPlaying ? 'Pause emotion animation' : 'Play emotion animation'}
+              aria-label={isPlaying ? 'Pause product slider' : 'Play product slider'}
               aria-pressed={isPlaying}
             >
               {isPlaying ? 'Pause' : 'Play'}
@@ -106,16 +86,14 @@ export default function Spotlight() {
           </div>
         </div>
 
-        <div className="spot__info reveal is-in">
+        <div className="spot__info reveal is-in" aria-live="polite">
           <p className="eyebrow">
-            <span className="dot"></span>Just launched · Made in Erode
+            <span className="dot"></span>
+            {String(active + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')} · Made in Erode
           </p>
-          <h2 className="statement spot__name">
-            YUYK Desktop Pet
-          </h2>
-          <p className="spot__tagline">
-            The expressive desktop pet that gives your workspace some personality. Features multiple animated pixel faces, chunky tactile feel, and mood expressions.
-          </p>
+          <h2 className="statement spot__name">{product.shortName || product.title}</h2>
+          <p className="spot__type">{product.type}</p>
+          <p className="spot__tagline">{product.tagline}</p>
           <p className="price">
             {formatPrice(product.price)}
             {product.originalPrice && (
@@ -123,15 +101,20 @@ export default function Spotlight() {
                 {formatPrice(product.originalPrice)}
               </s>
             )}
-            <small>Direct WhatsApp Order · Erode Dispatch</small>
+            <small>WhatsApp order · Erode dispatch</small>
           </p>
           <div className="spot__actions">
-            <button
-              className="btn btn--lg spot__cta"
-              onClick={() => openColorModal(product)}
-            >
+            <button className="btn btn--lg spot__cta" onClick={() => openColorModal(product)}>
               Shop now <span aria-hidden="true">&rarr;</span>
             </button>
+            <div className="spot__arrows">
+              <button type="button" className="spot__arrow" onClick={() => goTo(active - 1)} aria-label="Previous product">
+                &larr;
+              </button>
+              <button type="button" className="spot__arrow" onClick={() => goTo(active + 1)} aria-label="Next product">
+                &rarr;
+              </button>
+            </div>
           </div>
         </div>
       </section>

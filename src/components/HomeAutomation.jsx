@@ -2,11 +2,35 @@ import React from 'react';
 import { useCart } from '../context/CartContext';
 import { getProduct } from '../data/catalog';
 
+// Simple line icons (inline SVG, no extra dependency)
+const svgProps = {
+  width: 18,
+  height: 18,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round'
+};
+const Smartphone = () => (
+  <svg {...svgProps}><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+);
+const Clock = () => (
+  <svg {...svgProps}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+const PlugZap = () => (
+  <svg {...svgProps}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z" /><path d="M12 17v5" /></svg>
+);
+const Cpu = () => (
+  <svg {...svgProps}><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg>
+);
+
 const FEATURES = [
-  { icon: '📱', title: 'Phone control', copy: 'Switch lights and fans ON/OFF from the app, from anywhere on Wi-Fi.' },
-  { icon: '⏰', title: 'Schedules', copy: 'Lights on at 6, fan off at midnight. Set it once and forget it.' },
-  { icon: '🔌', title: 'Fits your old board', copy: 'Sits inside your existing switch box. No new wiring for the whole house.' },
-  { icon: '⚡', title: 'ESP32 inside', copy: 'ESP32 + relay in a 3D printed case. Easy to hack and extend.' }
+  { Icon: Smartphone, title: 'Phone control', copy: 'Switch lights and fans ON/OFF from the app, from anywhere on Wi-Fi.' },
+  { Icon: Clock, title: 'Schedules', copy: 'Lights on at 6, fan off at midnight. Set it once and forget it.' },
+  { Icon: PlugZap, title: 'Fits your old board', copy: 'Sits inside your existing switch box. No new wiring for the whole house.' },
+  { Icon: Cpu, title: 'ESP32 inside', copy: 'ESP32 + relay in a 3D printed case. Easy to hack and extend.' }
 ];
 
 export default function HomeAutomation() {
@@ -50,7 +74,9 @@ export default function HomeAutomation() {
           <ul className="home-auto__features">
             {FEATURES.map((f) => (
               <li key={f.title}>
-                <span className="home-auto__icon" aria-hidden="true">{f.icon}</span>
+                <span className="home-auto__icon" aria-hidden="true">
+                  <f.Icon />
+                </span>
                 <div>
                   <strong>{f.title}</strong>
                   <p>{f.copy}</p>
@@ -75,7 +101,7 @@ export default function HomeAutomation() {
             </a>
           </div>
           <p className="home-auto__note">
-            ⚠️ Mains wiring: please have it installed by an electrician, or ask us to help.
+            Safety first. Mains wiring: please have it installed by an electrician, or ask us to help.
           </p>
         </div>
       </section>
