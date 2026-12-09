@@ -7,8 +7,6 @@ export default function ShopProducts() {
 
   return (
     <div id="shop" className="shopify-section section-products">
-      {/* Old links to #new still land here */}
-      <span id="new" className="anchor-offset" aria-hidden="true"></span>
       <section className="section" data-theme="ivory" aria-label="Shop all products">
         <header className="section__head">
           <div>
